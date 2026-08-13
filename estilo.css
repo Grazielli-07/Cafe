@@ -40,6 +40,7 @@ nav ul{
     gap: 30px;
     list-style: none;
     padding: 10px 20px;
+    flex-wrap: wrap;
 }
 nav a{
     font-family: var(--fonte-texto);
@@ -363,4 +364,13 @@ footer p:first-child{
     background-color: #F7F1EA;
     color: var(--cor-texto);
     font-weight: bold;
+}
+.separacao{
+    font-family: var(--fonte-titulo);
+    font-size: 1.8rem;
+    color: var(--cor-destaque);
+    margin-top: 50px;
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--cor-borda);
 }
