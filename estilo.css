@@ -314,29 +314,54 @@ footer p:first-child{
 }
 
 
+.carrossel-wrapper{
+    position: relative;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
 .produtos{
     display: flex;
     gap: 24px;
+
     overflow-x: auto;
 
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
 
-    padding: 10px 5px 20px;
+    padding: 30px 80px 40px;
+
+    scrollbar-width: none;
+}
+
+.produtos::-webkit-scrollbar{
+    display: none;
 }
 
 .produtos .produto{
     flex: 0 0 300px;
     scroll-snap-align: center;
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
 }
 
+.produto.destaque{
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(0,0,0,.20);
+}
+
+.produtos{
+    scroll-padding-inline: 50%;
+}
 
 .produto{
+    flex: 0 0 300px;
     background-color: var(--cor-fundo);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 5px 15px rgba(0,0,0,.10);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .produto:hover{
@@ -389,9 +414,34 @@ footer p:first-child{
     border-bottom: 2px solid var(--cor-borda);
 }
 
+.seta{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--cor-destaque);
+    color: var(--cor-botoes);
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 5;
+    transition: all 0.3s ease;
+}
 
+.seta:hover{
+    transform: translateY(-50%) scale(1.1);
+    background-color: var(--cor-texto);
+}
 
+.seta.prev{
+    left: 10px;
+}
 
+.seta.next{
+    right: 10px;
+}
 
 /*pagina de depoimentos com carrossel*/
 .carrossel{
